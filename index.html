@@ -1,6 +1,9 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400&display=swap" rel="stylesheet">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
     <title>Hễ sáng là tạo, muốn đỡ bí thì nạp</title>
@@ -14,7 +17,7 @@
         }
         * { box-sizing: border-box; }
         body {
-            font-family: 'Times New Roman', Times, serif;
+            font-family: 'Be Vietnam Pro', 'Poppins', system-ui, -apple-system, 'Segoe UI', sans-serif;
             background: #fffaf0;
             color: #2d2d2d;
             min-height: 100vh;
@@ -346,6 +349,7 @@
             .lock-grid { width: 240px; height: 240px; }
             .lock-dot { width: 60px; height: 60px; }
         }
+        button, input, textarea, select { font-family: inherit; }
         /* Tiêu đề và nhãn: in hoa */
         h1, h2, h3, h4, label, .chalk-title, .chalk-group-title, .room-sub { text-transform: uppercase; }
     </style>
@@ -3051,7 +3055,7 @@ Trả lời trực tiếp, không mở đầu dài dòng.`;
                 ` : quotes.map((q, i) => `
                     <div class="card hover:shadow-md transition cursor-pointer" onclick="openQuoteForm('${q.id}')" style="transform:rotate(${(i % 2 === 0 ? -1 : 1) * 1.5}deg); background:#fff9c4; border:none; box-shadow:0 6px 14px rgba(0,0,0,0.25)">
                         <div class="text-center text-lg mb-1">📌</div>
-                        <div class="text-lg italic text-gray-800" style="font-family: 'Times New Roman', Times, serif">"${q.content ? stripHtml(q.content).slice(0, 300) : ''}"</div>
+                        <div class="text-lg italic text-gray-800" style="font-family: 'Be Vietnam Pro', 'Poppins', system-ui, -apple-system, 'Segoe UI', sans-serif">"${q.content ? stripHtml(q.content).slice(0, 300) : ''}"</div>
                         ${q.author ? `<div class="text-xs text-gray-500 mt-2">— ${sanitize(q.author)}</div>` : ''}
                     </div>
                 `).join('')}
@@ -3079,7 +3083,7 @@ Trả lời trực tiếp, không mở đầu dài dòng.`;
             <div class="space-y-3">
                 <div>
                     <label class="text-xs font-bold text-gray-600">Câu nói *</label>
-                    <textarea id="q-content" rows="4" placeholder='"Creativity is intelligence having fun."' class="w-full mt-1 p-3 border border-gray-200 rounded-lg" style="font-family:'Times New Roman', Times, serif;font-style:italic">${q ? sanitize(stripHtml(q.content || '')) : ''}</textarea>
+                    <textarea id="q-content" rows="4" placeholder='"Creativity is intelligence having fun."' class="w-full mt-1 p-3 border border-gray-200 rounded-lg" style="font-family:'Be Vietnam Pro', 'Poppins', system-ui, -apple-system, 'Segoe UI', sans-serif;font-style:italic">${q ? sanitize(stripHtml(q.content || '')) : ''}</textarea>
                 </div>
                 <div>
                     <label class="text-xs font-bold text-gray-600">Tác giả</label>

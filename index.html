@@ -401,6 +401,8 @@
                 </div>
             </div>
             <div class="flex items-center gap-2 flex-shrink-0">
+                <button onclick="switchTab('showcase')" id="tab-showcase" title="Vinh danh" class="w-10 h-10 bg-white rounded-full flex items-center justify-center shadow-sm hover:bg-gray-50 transition text-lg">🏆</button>
+                <button onclick="switchTab('settings')" id="tab-settings" title="Cấu hình" class="w-10 h-10 bg-white rounded-full flex items-center justify-center shadow-sm hover:bg-gray-50 transition text-lg">⚙️</button>
                 <button onclick="openSearchModal()" title="Kính lúp trường em" class="w-10 h-10 bg-white rounded-full flex items-center justify-center shadow-sm hover:bg-gray-50 transition">
                     <i data-lucide="search" class="w-5 h-5" style="color:var(--primary-dark)"></i>
                 </button>
@@ -418,11 +420,8 @@
             <button onclick="switchTab('home')" id="tab-home" class="tab-btn active">🏡 Cổng trường</button>
             <button onclick="switchTab('assign')" id="tab-assign" class="tab-btn">📋 Phòng Client</button>
             <button onclick="switchTab('create')" id="tab-create" class="tab-btn">🎨 Phòng Sáng tạo</button>
-            <button onclick="switchTab('materials')" id="tab-materials" class="tab-btn">📚 Chất liệu</button>
-            <button onclick="switchTab('showcase')" id="tab-showcase" class="tab-btn">🏆 Vinh danh</button>
-            <button onclick="switchTab('journal')" id="tab-journal" class="tab-btn">💭 Tâm sự</button>
-            <button onclick="switchTab('quotes')" id="tab-quotes" class="tab-btn">💬 Câu nói</button>
-            <button onclick="switchTab('settings')" id="tab-settings" class="tab-btn">⚙️ Cấu hình</button>
+            <button onclick="switchTab('materials')" id="tab-materials" class="tab-btn">📚 Phòng Nạp chất</button>
+            <button onclick="switchTab('journal')" id="tab-stress" class="tab-btn">💭 Phòng Stress</button>
         </div>
     </nav>
 
@@ -1107,7 +1106,8 @@
     window.switchTab = (t) => {
         currentTab = t;
         document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-        document.getElementById('tab-' + t)?.classList.add('active');
+        const tabId = (t === 'journal' || t === 'quotes') ? 'stress' : t;
+        document.getElementById('tab-' + tabId)?.classList.add('active');
         refresh();
     };
 
@@ -2953,8 +2953,13 @@ Trả lời trực tiếp, không mở đầu dài dòng.`;
     // ═══════════════════════════════════════════════════════════════════════
     //  JOURNAL (Phòng Tâm sự)
     // ═══════════════════════════════════════════════════════════════════════
+    function stressSubNav(active) {
+        const b = (k, label) => `<button onclick="switchTab('${k}')" class="px-4 py-2 rounded-full text-sm font-bold ${k===active?'text-white':'bg-gray-100 text-gray-600'}" ${k===active?'style="background:var(--primary)"':''}>${label}</button>`;
+        return `<div class="flex gap-2 mb-4">${b('journal','💭 Tâm sự')}${b('quotes','💬 Câu nói')}</div>`;
+    }
+
     function renderJournal(el) {
-        el.innerHTML = `
+        el.innerHTML = stressSubNav('journal') + `
             <div class="room-frame theme-lounge">
             <div class="room-body space-y-4">
                 <div class="flex items-center justify-between">
@@ -3025,7 +3030,7 @@ Trả lời trực tiếp, không mở đầu dài dòng.`;
     //  QUOTES (Tủ sách câu nói)
     // ═══════════════════════════════════════════════════════════════════════
     function renderQuotes(el) {
-        el.innerHTML = `
+        el.innerHTML = stressSubNav('quotes') + `
             <div class="room-frame theme-cork">
             <div class="room-body space-y-4">
                 <div class="flex items-center justify-between">

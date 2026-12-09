@@ -7,7 +7,6 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://unpkg.com/lucide@latest"></script>
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap');
         :root {
             --primary: #f59e0b;
             --primary-dark: #d97706;
@@ -15,7 +14,7 @@
         }
         * { box-sizing: border-box; }
         body {
-            font-family: 'Nunito', sans-serif;
+            font-family: 'Times New Roman', Times, serif;
             background: #fffaf0;
             color: #2d2d2d;
             min-height: 100vh;
@@ -2933,7 +2932,7 @@ Trả lời trực tiếp, không mở đầu dài dòng.`;
                     </div>
                 ` : quotes.map(q => `
                     <div class="card hover:shadow-md transition cursor-pointer" onclick="openQuoteForm('${q.id}')" style="border-left:4px solid var(--primary)">
-                        <div class="text-lg italic text-gray-800" style="font-family: Georgia, serif">"${q.content ? stripHtml(q.content).slice(0, 300) : ''}"</div>
+                        <div class="text-lg italic text-gray-800" style="font-family: 'Times New Roman', Times, serif">"${q.content ? stripHtml(q.content).slice(0, 300) : ''}"</div>
                         ${q.author ? `<div class="text-xs text-gray-500 mt-2">— ${sanitize(q.author)}</div>` : ''}
                     </div>
                 `).join('')}
@@ -2959,7 +2958,7 @@ Trả lời trực tiếp, không mở đầu dài dòng.`;
             <div class="space-y-3">
                 <div>
                     <label class="text-xs font-bold text-gray-600">Câu nói *</label>
-                    <textarea id="q-content" rows="4" placeholder='"Creativity is intelligence having fun."' class="w-full mt-1 p-3 border border-gray-200 rounded-lg" style="font-family:Georgia,serif;font-style:italic">${q ? sanitize(stripHtml(q.content || '')) : ''}</textarea>
+                    <textarea id="q-content" rows="4" placeholder='"Creativity is intelligence having fun."' class="w-full mt-1 p-3 border border-gray-200 rounded-lg" style="font-family:'Times New Roman', Times, serif;font-style:italic">${q ? sanitize(stripHtml(q.content || '')) : ''}</textarea>
                 </div>
                 <div>
                     <label class="text-xs font-bold text-gray-600">Tác giả</label>

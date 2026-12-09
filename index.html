@@ -1,9 +1,12 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400&display=swap" rel="stylesheet">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-    <title>Hễ sáng là tạo, muốn đỡ bí thì nạp</title>
+    <title>TRƯỜNG MẦM NON SÁNG TẠO 0 BÍ - Hễ sáng là tạo, muốn đỡ bí thì nạp</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://unpkg.com/lucide@latest"></script>
     <style>
@@ -14,7 +17,7 @@
         }
         * { box-sizing: border-box; }
         body {
-            font-family: 'Times New Roman', Times, serif;
+            font-family: 'Be Vietnam Pro', 'Poppins', system-ui, -apple-system, 'Segoe UI', sans-serif;
             background: #fffaf0;
             color: #2d2d2d;
             min-height: 100vh;
@@ -346,6 +349,22 @@
             .lock-grid { width: 240px; height: 240px; }
             .lock-dot { width: 60px; height: 60px; }
         }
+        button, input, textarea, select { font-family: inherit; }
+        /* Tiêu đề và nhãn: in hoa */
+        h1, h2, h3, h4, label, .chalk-title, .chalk-group-title, .room-sub { text-transform: uppercase; }
+
+        /* ===== Màu chữ chủ đạo: xanh navy, đen, vàng ===== */
+        :root { --navy: #1b2a5c; --ink: #111111; --sun: #ffc21a; }
+        body { color: var(--ink); }
+        .room-title { color: var(--navy) !important; border-bottom-color: var(--sun) !important; text-shadow: none !important; }
+        [style*="color:var(--primary-dark)"] { color: var(--navy) !important; }
+        .text-gray-900, .text-gray-800, .text-gray-700 { color: var(--ink) !important; }
+        .text-gray-600, .text-gray-500 { color: var(--navy) !important; }
+        .text-gray-400 { color: rgba(27, 42, 92, 0.55) !important; }
+        .text-amber-700, .text-amber-800, .text-amber-900, .text-yellow-700, .text-yellow-900 { color: var(--navy) !important; }
+        .tab-btn { color: var(--ink); }
+        .tab-btn.active { color: var(--navy); }
+        .chalk-title { color: var(--sun) !important; }
     </style>
 </head>
 <body>
@@ -391,14 +410,17 @@
                     </svg>
                     <span class="streak-num" id="streak-num">0</span>
                 </div>
+                <!-- Chỗ để logo: khi có logo, điền đường dẫn vào SITE_LOGO_URL ngay bên dưới phần header -->
+                <div id="site-logo" class="flex-shrink-0 w-12 h-12 rounded-xl flex items-center justify-center overflow-hidden text-[10px] font-bold text-gray-400" style="border:2px dashed #d6d3d1">LOGO</div>
                 <div class="min-w-0">
-                    <h1 class="text-base md:text-xl font-black leading-tight truncate" style="color:var(--primary-dark)">
-                        Hễ sáng là tạo, muốn đỡ bí thì nạp
-                    </h1>
-                    <p class="text-[10px] md:text-xs text-gray-600 mt-0.5" id="today-label"></p>
+                    <h1 class="text-sm md:text-2xl font-black leading-tight" style="color:var(--primary-dark)">TRƯỜNG MẦM NON SÁNG TẠO 0 BÍ</h1>
+                    <p class="text-[11px] md:text-sm text-gray-700 leading-snug truncate">Hễ sáng là tạo, muốn đỡ bí thì nạp</p>
+                    <p class="text-[10px] md:text-xs text-gray-500 mt-0.5" id="today-label"></p>
                 </div>
             </div>
             <div class="flex items-center gap-2 flex-shrink-0">
+                <button onclick="switchTab('showcase')" id="tab-showcase" title="Vinh danh" class="w-10 h-10 bg-white rounded-full flex items-center justify-center shadow-sm hover:bg-gray-50 transition text-lg">🏆</button>
+                <button onclick="switchTab('settings')" id="tab-settings" title="Cấu hình" class="w-10 h-10 bg-white rounded-full flex items-center justify-center shadow-sm hover:bg-gray-50 transition text-lg">⚙️</button>
                 <button onclick="openSearchModal()" title="Kính lúp trường em" class="w-10 h-10 bg-white rounded-full flex items-center justify-center shadow-sm hover:bg-gray-50 transition">
                     <i data-lucide="search" class="w-5 h-5" style="color:var(--primary-dark)"></i>
                 </button>
@@ -409,18 +431,24 @@
             </div>
         </div>
     </header>
+    <script>
+        // Điền đường dẫn logo vào đây (ví dụ 'logo.png' sau khi tải file lên repo). Để trống thì hiện ô LOGO trống.
+        const SITE_LOGO_URL = '';
+        if (SITE_LOGO_URL) {
+            const box = document.getElementById('site-logo');
+            box.style.border = 'none';
+            box.innerHTML = '<img src="' + SITE_LOGO_URL + '" alt="Logo Trường Mầm Non Sáng Tạo 0 BÍ" style="width:100%;height:100%;object-fit:contain">';
+        }
+    </script>
 
     <!-- Tabs -->
     <nav class="bg-white border-b border-gray-100 overflow-x-auto no-scrollbar sticky top-0 z-40">
         <div class="max-w-4xl mx-auto flex gap-1 px-2">
-            <button onclick="switchTab('home')" id="tab-home" class="tab-btn active">🏡 Cổng trường</button>
-            <button onclick="switchTab('assign')" id="tab-assign" class="tab-btn">📋 Phòng Client</button>
-            <button onclick="switchTab('create')" id="tab-create" class="tab-btn">🎨 Phòng Sáng tạo</button>
-            <button onclick="switchTab('materials')" id="tab-materials" class="tab-btn">📚 Chất liệu</button>
-            <button onclick="switchTab('showcase')" id="tab-showcase" class="tab-btn">🏆 Vinh danh</button>
-            <button onclick="switchTab('journal')" id="tab-journal" class="tab-btn">💭 Tâm sự</button>
-            <button onclick="switchTab('quotes')" id="tab-quotes" class="tab-btn">💬 Câu nói</button>
-            <button onclick="switchTab('settings')" id="tab-settings" class="tab-btn">⚙️ Cấu hình</button>
+            <button onclick="switchTab('home')" id="tab-home" class="tab-btn active">Cổng trường</button>
+            <button onclick="switchTab('assign')" id="tab-assign" class="tab-btn">Phòng Client</button>
+            <button onclick="switchTab('create')" id="tab-create" class="tab-btn">Phòng Sáng tạo</button>
+            <button onclick="switchTab('materials')" id="tab-materials" class="tab-btn">Phòng Nạp chất</button>
+            <button onclick="switchTab('journal')" id="tab-stress" class="tab-btn">Phòng Stress</button>
         </div>
     </nav>
 
@@ -1105,7 +1133,8 @@
     window.switchTab = (t) => {
         currentTab = t;
         document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-        document.getElementById('tab-' + t)?.classList.add('active');
+        const tabId = (t === 'journal' || t === 'quotes') ? 'stress' : t;
+        document.getElementById('tab-' + tabId)?.classList.add('active');
         refresh();
     };
 
@@ -1168,7 +1197,7 @@
                     <div class="flex items-start gap-4">
                         <div class="text-5xl md:text-6xl flex-shrink-0">🌱</div>
                         <div class="flex-1 min-w-0">
-                            <h2 class="text-xl md:text-2xl font-black" style="color:var(--primary-dark)">Chào mừng tới trường!</h2>
+                            <h2 class="text-xl md:text-2xl font-black" style="color:var(--primary-dark)">Mỗi ngày đến trường là một ngày vui</h2>
                             <p class="text-sm text-gray-700 mt-1">Hôm nay bạn muốn <b>sáng tạo gì mới</b> và <b>nạp chất liệu gì</b>?</p>
                         </div>
                     </div>
@@ -1406,7 +1435,7 @@
     };
 
     // ═══════════════════════════════════════════════════════════════════════
-    //  CREATE (Phòng Thỏa sức sáng tạo)
+    //  CREATE (Phòng Sáng tạo)
     // ═══════════════════════════════════════════════════════════════════════
     const MODES = {
         quick: { label: 'Ý tưởng nhanh', emoji: '⚡', minutes: 5 },
@@ -1428,7 +1457,7 @@
             <div class="room-body space-y-4">
                 <div class="flex items-center justify-between">
                     <div>
-                        <h2 class="room-title">🎨 Phòng Thỏa sức sáng tạo</h2>
+                        <h2 class="room-title">🎨 Phòng Sáng tạo</h2>
                         <p class="room-sub">Nhật kí sáng tạo · ${creations.length} phiên</p>
                     </div>
                     <button onclick="openCreateSession()" class="btn-primary flex items-center gap-2">
@@ -2117,7 +2146,7 @@
     };
 
     // ═══════════════════════════════════════════════════════════════════════
-    //  MATERIALS (Lớp chất liệu)
+    //  MATERIALS (Phòng nạp chất)
     // ═══════════════════════════════════════════════════════════════════════
     const MAT_TYPES = {
         life:  { label: 'Cuộc sống thực tế', emoji: '🌳', color: '#10b981' },
@@ -2141,7 +2170,7 @@
             <div class="room-body space-y-4">
                 <div class="flex items-center justify-between">
                     <div>
-                        <h2 class="room-title">📚 Lớp Chất liệu</h2>
+                        <h2 class="room-title">📚 Phòng Nạp chất</h2>
                         <p class="room-sub">Muốn đỡ bí thì nạp · ${materials.length} chất liệu</p>
                     </div>
                     <div class="flex items-center gap-2">
@@ -2951,8 +2980,13 @@ Trả lời trực tiếp, không mở đầu dài dòng.`;
     // ═══════════════════════════════════════════════════════════════════════
     //  JOURNAL (Phòng Tâm sự)
     // ═══════════════════════════════════════════════════════════════════════
+    function stressSubNav(active) {
+        const b = (k, label) => `<button onclick="switchTab('${k}')" class="px-4 py-2 rounded-full text-sm font-bold ${k===active?'text-white':'bg-gray-100 text-gray-600'}" ${k===active?'style="background:var(--primary)"':''}>${label}</button>`;
+        return `<div class="flex gap-2 mb-4">${b('journal','💭 Tâm sự')}${b('quotes','💬 Câu nói')}</div>`;
+    }
+
     function renderJournal(el) {
-        el.innerHTML = `
+        el.innerHTML = stressSubNav('journal') + `
             <div class="room-frame theme-lounge">
             <div class="room-body space-y-4">
                 <div class="flex items-center justify-between">
@@ -3023,7 +3057,7 @@ Trả lời trực tiếp, không mở đầu dài dòng.`;
     //  QUOTES (Tủ sách câu nói)
     // ═══════════════════════════════════════════════════════════════════════
     function renderQuotes(el) {
-        el.innerHTML = `
+        el.innerHTML = stressSubNav('quotes') + `
             <div class="room-frame theme-cork">
             <div class="room-body space-y-4">
                 <div class="flex items-center justify-between">
@@ -3044,7 +3078,7 @@ Trả lời trực tiếp, không mở đầu dài dòng.`;
                 ` : quotes.map((q, i) => `
                     <div class="card hover:shadow-md transition cursor-pointer" onclick="openQuoteForm('${q.id}')" style="transform:rotate(${(i % 2 === 0 ? -1 : 1) * 1.5}deg); background:#fff9c4; border:none; box-shadow:0 6px 14px rgba(0,0,0,0.25)">
                         <div class="text-center text-lg mb-1">📌</div>
-                        <div class="text-lg italic text-gray-800" style="font-family: 'Times New Roman', Times, serif">"${q.content ? stripHtml(q.content).slice(0, 300) : ''}"</div>
+                        <div class="text-lg italic text-gray-800" style="font-family: 'Be Vietnam Pro', 'Poppins', system-ui, -apple-system, 'Segoe UI', sans-serif">"${q.content ? stripHtml(q.content).slice(0, 300) : ''}"</div>
                         ${q.author ? `<div class="text-xs text-gray-500 mt-2">— ${sanitize(q.author)}</div>` : ''}
                     </div>
                 `).join('')}
@@ -3072,7 +3106,7 @@ Trả lời trực tiếp, không mở đầu dài dòng.`;
             <div class="space-y-3">
                 <div>
                     <label class="text-xs font-bold text-gray-600">Câu nói *</label>
-                    <textarea id="q-content" rows="4" placeholder='"Creativity is intelligence having fun."' class="w-full mt-1 p-3 border border-gray-200 rounded-lg" style="font-family:'Times New Roman', Times, serif;font-style:italic">${q ? sanitize(stripHtml(q.content || '')) : ''}</textarea>
+                    <textarea id="q-content" rows="4" placeholder='"Creativity is intelligence having fun."' class="w-full mt-1 p-3 border border-gray-200 rounded-lg" style="font-family:'Be Vietnam Pro', 'Poppins', system-ui, -apple-system, 'Segoe UI', sans-serif;font-style:italic">${q ? sanitize(stripHtml(q.content || '')) : ''}</textarea>
                 </div>
                 <div>
                     <label class="text-xs font-bold text-gray-600">Tác giả</label>

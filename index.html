@@ -352,6 +352,19 @@
         button, input, textarea, select { font-family: inherit; }
         /* Tiêu đề và nhãn: in hoa */
         h1, h2, h3, h4, label, .chalk-title, .chalk-group-title, .room-sub { text-transform: uppercase; }
+
+        /* ===== Màu chữ chủ đạo: xanh navy, đen, vàng ===== */
+        :root { --navy: #1b2a5c; --ink: #111111; --sun: #ffc21a; }
+        body { color: var(--ink); }
+        .room-title { color: var(--navy) !important; border-bottom-color: var(--sun) !important; text-shadow: none !important; }
+        [style*="color:var(--primary-dark)"] { color: var(--navy) !important; }
+        .text-gray-900, .text-gray-800, .text-gray-700 { color: var(--ink) !important; }
+        .text-gray-600, .text-gray-500 { color: var(--navy) !important; }
+        .text-gray-400 { color: rgba(27, 42, 92, 0.55) !important; }
+        .text-amber-700, .text-amber-800, .text-amber-900, .text-yellow-700, .text-yellow-900 { color: var(--navy) !important; }
+        .tab-btn { color: var(--ink); }
+        .tab-btn.active { color: var(--navy); }
+        .chalk-title { color: var(--sun) !important; }
     </style>
 </head>
 <body>
